@@ -283,4 +283,794 @@
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cutoff / Period</label>
                                 <input type="text" id="savPeriod" placeholder="e.g. Jan 15, Bonus" required
-                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Account / Digital Bank</label>
+                            <select id="savBank" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                                <option value="GoTyme GoalSave">GoTyme GoalSave</option>
+                                <option value="Maya Bank">Maya Bank (Personal Goals)</option>
+                                <option value="MariBank">MariBank (formerly SeaBank)</option>
+                                <option value="BDO (Savings)">BDO (Savings)</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notes (optional)</label>
+                            <input type="text" id="savNotes" placeholder="Payday auto-transfer, bonus, etc."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm py-3 rounded-xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Deposit to Stash</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Savings History Table -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Deposit History</h3>
+                            <p class="text-xs text-slate-500"><span id="savingsCount">0</span> deposits logged &bull; Total: <strong id="savingsTableTotal" class="text-emerald-700">₱0.00</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto -mx-2 px-2">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 pr-4">Date</th>
+                                    <th class="py-3 px-4">Period</th>
+                                    <th class="py-3 px-4">Bank / Account</th>
+                                    <th class="py-3 px-4">Notes</th>
+                                    <th class="py-3 px-4 text-right">Amount</th>
+                                    <th class="py-3 pl-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="savingsTableBody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: EXPENSES & BUDGET ==================== -->
+        <section id="tab-expenses" class="tab-panel hidden space-y-6">
+            <!-- Category Budget Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="expenseCategoryCards">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Log Expense Form -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm h-fit">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Log Expense</h3>
+                    <form id="expenseForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Category</label>
+                            <select id="expCategory" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Amount (₱)</label>
+                                <input type="number" id="expAmount" step="0.01" min="1" placeholder="500" required
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cutoff</label>
+                                <select id="expCutoff" required
+                                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                                    <option value="15th">15th Cutoff</option>
+                                    <option value="30th">30th Cutoff</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Date</label>
+                            <input type="date" id="expDate" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Description</label>
+                            <input type="text" id="expDesc" placeholder="e.g. Weekly groceries, gas refill" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm py-3 rounded-xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Expense</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Monthly Transactions List -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Transactions</h3>
+                            <p class="text-xs text-slate-500">Showing expenses for <span id="txMonthLabel" class="font-semibold text-slate-700">Jan 2027</span></p>
+                        </div>
+                        <select id="expFilterCategory" aria-label="Filter by category"
+                            class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
+                            <option value="all">All Categories</option>
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto -mx-2 px-2">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 pr-4">Date</th>
+                                    <th class="py-3 px-4">Category</th>
+                                    <th class="py-3 px-4">Description</th>
+                                    <th class="py-3 px-4">Cutoff</th>
+                                    <th class="py-3 px-4 text-right">Amount</th>
+                                    <th class="py-3 pl-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseTableBody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PAYDAY CHECKLIST ==================== -->
+        <section id="tab-checklist" class="tab-panel hidden space-y-6">
+            <!-- Payday Overview Banner -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Payday Split Routine (₱22,697 per Cutoff)</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">Checklist saved specifically for <strong id="checklistMonthLabel" class="text-slate-800">January 2027</strong>. Move money in this exact order every payday.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportDataCSV()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>Export CSV</span>
+                    </button>
+                    <button onclick="openResetModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset Demo Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two Cutoff Columns -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="paydayChecklistsContainer">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+        All data is stored locally in your browser via <span class="font-semibold text-slate-500">localStorage</span>. No external servers.
+    </footer>
+
+    <!-- Custom Confirmation Modal (No native alert/confirm) -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl modal-animate border border-slate-200">
+            <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+            </div>
+            <h4 id="modalTitle" class="text-lg font-bold text-slate-900">Reset Demo Data?</h4>
+            <p id="modalMessage" class="text-sm text-slate-500 mt-1.5 leading-relaxed">This will replace all your current savings logs, expenses, and checklists with the default 2027 starter data.</p>
+            <div class="flex items-center justify-end gap-2.5 mt-6">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">Cancel</button>
+                <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors cursor-pointer">Reset Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transition-all">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONSTANTS & EXACT 2027 BUDGET CONFIGURATION
+        // ============================================================
+        const STORAGE_KEY = 'ph_savings_tracker_2027_v1';
+        const SAVINGS_GOAL = 100000;
+        const MONTHLY_SALARY = 45394;
+        const CUTOFF_SALARY = 22697;
+        const CUTOFF_SAVINGS_TARGET = 4167;
+        const MONTHLY_SAVINGS_TARGET = 8334;
+
+        const CATEGORIES = [
+            { id: 'food', name: 'Food & Groceries', monthly: 10000, cutoff: 5000, icon: 'fa-utensils', group: 'fixed' },
+            { id: 'housing', name: 'Housing, Utilities & Internet', monthly: 7500, cutoff: 3750, icon: 'fa-house', group: 'fixed' },
+            { id: 'fuel', name: 'Fuel & Motorcycle Upkeep', monthly: 4000, cutoff: 2000, icon: 'fa-gas-pump', group: 'fixed' },
+            { id: 'health', name: 'Personal & Health Essentials', monthly: 3500, cutoff: 1750, icon: 'fa-heart-pulse', group: 'fixed' },
+            { id: 'leisure', name: 'Dates, Dining Out & Leisure', monthly: 7000, cutoff: 3500, icon: 'fa-film', group: 'guilt_free' },
+            { id: 'flex', name: 'Flexible / Shopping & Buffer', monthly: 5060, cutoff: 2530, icon: 'fa-bag-shopping', group: 'guilt_free' }
+        ];
+
+        const TOTAL_MONTHLY_BUDGET = CATEGORIES.reduce((sum, c) => sum + c.monthly, 0); // 37060
+
+        const MONTH_NAMES = {
+            '2027-01': 'January 2027', '2027-02': 'February 2027', '2027-03': 'March 2027',
+            '2027-04': 'April 2027', '2027-05': 'May 2027', '2027-06': 'June 2027',
+            '2027-07': 'July 2027', '2027-08': 'August 2027', '2027-09': 'September 2027',
+            '2027-10': 'October 2027', '2027-11': 'November 2027', '2027-12': 'December 2027'
+        };
+
+        const PAYDAY_TEMPLATE = [
+            { id: 'save_vault', label: 'Transfer ₱4,167 to Savings Vault first', sub: 'GoTyme GoalSave / Maya / MariBank / BDO', amount: 4167, badge: 'Priority #1', badgeColor: 'bg-emerald-100 text-emerald-800' },
+            { id: 'fixed_food', label: 'Set aside Food & Groceries', sub: 'Part of ₱12,500 fixed bills allocation', amount: 5000, badge: 'Fixed Bills', badgeColor: 'bg-slate-100 text-slate-700' },
+            { id: 'fixed_housing', label: 'Set aside Housing, Utilities & Internet', sub: 'Part of ₱12,500 fixed bills allocation', amount: 3750, badge: 'Fixed Bills', badgeColor: 'bg-slate-100 text-slate-700' },
+            { id: 'fixed_fuel', label: 'Set aside Fuel & Motorcycle Upkeep', sub: 'Part of ₱12,500 fixed bills allocation', amount: 2000, badge: 'Fixed Bills', badgeColor: 'bg-slate-100 text-slate-700' },
+            { id: 'fixed_health', label: 'Set aside Personal & Health Essentials', sub: 'Part of ₱12,500 fixed bills allocation', amount: 1750, badge: 'Fixed Bills', badgeColor: 'bg-slate-100 text-slate-700' },
+            { id: 'gf_leisure', label: 'Track Dates, Dining Out & Leisure', sub: 'Part of ₱6,030 guilt-free spending', amount: 3500, badge: 'Guilt-Free', badgeColor: 'bg-amber-100 text-amber-800' },
+            { id: 'gf_flex', label: 'Track Flexible / Shopping & Buffer', sub: 'Part of ₱6,030 guilt-free spending', amount: 2530, badge: 'Guilt-Free', badgeColor: 'bg-amber-100 text-amber-800' }
+        ];
+
+        // Default demo data to make the tracker immediately clear and useful
+        function getDefaultState() {
+            return {
+                selectedMonth: '2027-01',
+                savings: [
+                    { id: 'sav-1', date: '2027-01-15', period: 'Jan 15', bank: 'BDO (Savings)', amount: 4167, notes: 'Payday auto-transfer' },
+                    { id: 'sav-2', date: '2027-01-30', period: 'Jan 30', bank: 'GoTyme GoalSave', amount: 4167, notes: 'End-of-month cutoff' }
+                ],
+                expenses: [
+                    { id: 'exp-1', date: '2027-01-15', cutoff: '15th', category: 'food', desc: 'Grocery run & pantry restock', amount: 3850 },
+                    { id: 'exp-2', date: '2027-01-16', cutoff: '15th', category: 'housing', desc: 'Electricity, water & PLDT Fibr', amount: 3750 },
+                    { id: 'exp-3', date: '2027-01-18', cutoff: '15th', category: 'fuel', desc: 'Full tank & oil change', amount: 1450 },
+                    { id: 'exp-4', date: '2027-01-20', cutoff: '15th', category: 'health', desc: 'Toiletries & vitamins', amount: 1200 },
+                    { id: 'exp-5', date: '2027-01-23', cutoff: '15th', category: 'leisure', desc: 'Weekend date & dinner', amount: 2800 },
+                    { id: 'exp-6', date: '2027-01-28', cutoff: '30th', category: 'flex', desc: 'Running socks & miscellaneous', amount: 1350 }
+                ],
+                checklists: {
+                    '2027-01': {
+                        '15th': { save_vault: true, fixed_food: true, fixed_housing: true },
+                        '30th': { save_vault: true }
+                    }
+                }
+            };
+        }
+
+        // ============================================================
+        // STATE MANAGEMENT (localStorage)
+        // ============================================================
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                const parsed = JSON.parse(raw);
+                return {
+                    selectedMonth: parsed.selectedMonth || '2027-01',
+                    savings: Array.isArray(parsed.savings) ? parsed.savings : [],
+                    expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+                    checklists: parsed.checklists || {}
+                };
+            } catch (e) {
+                console.error('Failed to load localStorage:', e);
+                return getDefaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Failed to save localStorage:', e);
+            }
+        }
+
+        // ============================================================
+        // FORMATTING HELPERS
+        // ============================================================
+        function formatPHP(num, decimals = 0) {
+            return '₱' + Number(num || 0).toLocaleString('en-PH', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function getCategoryMeta(id) {
+            return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+        }
+
+        function getExpensesForMonth(monthStr) {
+            return state.expenses.filter(e => e.date && e.date.startsWith(monthStr));
+        }
+
+        // ============================================================
+        // MODAL LOGIC (No native alert/confirm)
+        // ============================================================
+        let pendingModalAction = null;
+
+        function openConfirmModal(title, message, confirmLabel, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').textContent = confirmLabel;
+            pendingModalAction = onConfirm;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingModalAction = null;
+        }
+
+        document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+            if (typeof pendingModalAction === 'function') pendingModalAction();
+            closeConfirmModal();
+        });
+
+        function openResetModal() {
+            openConfirmModal(
+                'Reset Demo Data?',
+                'This will replace all your savings deposits, expenses, and payday checklists with the default 2027 starter data.',
+                'Reset Data',
+                () => {
+                    state = getDefaultState();
+                    saveState();
+                    syncSelectors();
+                    renderAll();
+                    showToast('Demo data restored');
+                }
+            );
+        }
+
+        // ============================================================
+        // TAB NAVIGATION
+        // ============================================================
+        function setupTabs() {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            function activateTab(tabId) {
+                buttons.forEach(btn => {
+                    const isActive = btn.dataset.tab === tabId;
+                    btn.classList.toggle('bg-emerald-700', isActive);
+                    btn.classList.toggle('text-white', isActive);
+                    btn.classList.toggle('shadow-sm', isActive);
+                    btn.classList.toggle('text-slate-600', !isActive);
+                    btn.classList.toggle('hover:bg-slate-100', !isActive);
+                });
+                panels.forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+                });
+            }
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+            });
+
+            activateTab('dashboard');
+        }
+
+        // ============================================================
+        // ACTIONS: SAVINGS & EXPENSES
+        // ============================================================
+        function quickAddPaydayTransfer() {
+            const month = state.selectedMonth;
+            const monthShort = MONTH_NAMES[month].split(' ')[0].slice(0, 3);
+            const day = state.savings.filter(s => s.date.startsWith(month)).length % 2 === 0 ? '15' : '30';
+            const newEntry = {
+                id: 'sav-' + Date.now(),
+                date: `${month}-${day}`,
+                period: `${monthShort} ${day}`,
+                bank: 'GoTyme GoalSave',
+                amount: CUTOFF_SAVINGS_TARGET,
+                notes: 'Standard payday transfer'
+            };
+            state.savings.unshift(newEntry);
+            saveState();
+            renderAll();
+            showToast(`Added +${formatPHP(CUTOFF_SAVINGS_TARGET)} to your ₱100K Stash!`);
+        }
+
+        function deleteSaving(id) {
+            state.savings = state.savings.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+            showToast('Deposit removed');
+        }
+
+        function deleteExpense(id) {
+            state.expenses = state.expenses.filter(e => e.id !== id);
+            saveState();
+            renderAll();
+            showToast('Expense removed');
+        }
+
+        function toggleChecklistItem(cutoff, itemId) {
+            const m = state.selectedMonth;
+            if (!state.checklists[m]) state.checklists[m] = { '15th': {}, '30th': {} };
+            if (!state.checklists[m][cutoff]) state.checklists[m][cutoff] = {};
+            state.checklists[m][cutoff][itemId] = !state.checklists[m][cutoff][itemId];
+            saveState();
+            renderChecklist();
+        }
+
+        // ============================================================
+        // CSV EXPORT
+        // ============================================================
+        function exportDataCSV() {
+            const rows = [['Type', 'Date', 'Cutoff/Period', 'Category/Bank', 'Description/Notes', 'Amount (PHP)']];
+            state.savings.forEach(s => {
+                rows.push(['Savings Deposit', s.date, s.period, s.bank, (s.notes || '').replace(/,/g, ';'), s.amount]);
+            });
+            state.expenses.forEach(e => {
+                const cat = getCategoryMeta(e.category).name;
+                rows.push(['Expense', e.date, e.cutoff, cat, (e.desc || '').replace(/,/g, ';'), e.amount]);
+            });
+            const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `2027_100k_tracker_${state.selectedMonth}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('CSV exported successfully');
+        }
+
+        // ============================================================
+        // RENDER FUNCTIONS
+        // ============================================================
+        function getBarColorClass(pct) {
+            if (pct >= 100) return { bar: 'bg-rose-500', text: 'text-rose-600', badge: 'bg-rose-50 text-rose-700 border-rose-200' };
+            if (pct >= 80) return { bar: 'bg-amber-500', text: 'text-amber-600', badge: 'bg-amber-50 text-amber-700 border-amber-200' };
+            return { bar: 'bg-emerald-500', text: 'text-emerald-600', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+
+        function renderDashboard() {
+            const totalSaved = state.savings.reduce((sum, s) => sum + Number(s.amount || 0), 0);
+            const remaining = Math.max(0, SAVINGS_GOAL - totalSaved);
+            const pct = Math.min(100, (totalSaved / SAVINGS_GOAL) * 100);
+            const cutoffsDone = Math.floor(totalSaved / CUTOFF_SAVINGS_TARGET);
+
+            document.getElementById('heroTotalSaved').textContent = formatPHP(totalSaved, 2);
+            document.getElementById('heroRemaining').textContent = formatPHP(remaining, 2);
+            document.getElementById('heroPercentBadge').textContent = `${pct.toFixed(1)}%`;
+            document.getElementById('heroProgressBar').style.width = `${pct}%`;
+            document.getElementById('heroCutoffCount').textContent = `${cutoffsDone} / 24 standard cutoffs completed`;
+
+            const monthExpenses = getExpensesForMonth(state.selectedMonth);
+            const totalSpent = monthExpenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+            const remainingBudget = TOTAL_MONTHLY_BUDGET - totalSpent;
+
+            document.getElementById('dashMonthlySpent').textContent = formatPHP(totalSpent);
+            document.getElementById('dashMonthLabel').textContent = `in ${MONTH_NAMES[state.selectedMonth]}`;
+            document.getElementById('chartMonthName').textContent = MONTH_NAMES[state.selectedMonth];
+
+            const remEl = document.getElementById('dashRemainingBudget');
+            remEl.textContent = formatPHP(remainingBudget);
+            remEl.classList.toggle('text-rose-600', remainingBudget < 0);
+            remEl.classList.toggle('text-emerald-700', remainingBudget >= 0);
+
+            // Render Category Progress Bars
+            const container = document.getElementById('dashboardCategoryBars');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const spent = monthExpenses
+                    .filter(e => e.category === cat.id)
+                    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+                const catPct = cat.monthly > 0 ? (spent / cat.monthly) * 100 : 0;
+                const widthPct = Math.min(100, catPct);
+                const colors = getBarColorClass(catPct);
+
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-sm mb-1.5 gap-2">
+                            <div class="flex items-center gap-2 font-semibold text-slate-800 truncate">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid ${cat.icon}"></i>
+                                </span>
+                                <span class="truncate">${cat.name}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="font-bold text-slate-900">${formatPHP(spent)}</span>
+                                <span class="text-slate-400 text-xs">/ ${formatPHP(cat.monthly)}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${colors.badge}">${catPct.toFixed(0)}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="progress-bar-fill h-full ${colors.bar} rounded-full" style="width: ${widthPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSavings() {
+            const tbody = document.getElementById('savingsTableBody');
+            const total = state.savings.reduce((sum, s) => sum + Number(s.amount || 0), 0);
+            document.getElementById('savingsCount').textContent = state.savings.length;
+            document.getElementById('savingsTableTotal').textContent = formatPHP(total, 2);
+
+            if (state.savings.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-piggy-bank text-2xl mb-2 block text-slate-300"></i>
+                            No deposits logged yet. Click <strong>+₱4,167 Cutoff</strong> to start!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = state.savings.map(s => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3 pr-4 font-medium text-slate-700 whitespace-nowrap">${s.date}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-lg">${s.period}</span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-700 whitespace-nowrap">${s.bank}</td>
+                    <td class="py-3 px-4 text-slate-500 text-xs max-w-[180px] truncate">${s.notes || '—'}</td>
+                    <td class="py-3 px-4 text-right font-bold text-emerald-700 whitespace-nowrap">+${formatPHP(s.amount, 2)}</td>
+                    <td class="py-3 pl-3 text-right whitespace-nowrap">
+                        <button onclick="deleteSaving('${s.id}')" title="Delete deposit" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderExpenses() {
+            const monthExpenses = getExpensesForMonth(state.selectedMonth);
+            const filterCat = document.getElementById('expFilterCategory').value;
+            document.getElementById('txMonthLabel').textContent = MONTH_NAMES[state.selectedMonth];
+
+            // Category Cards
+            const cardsContainer = document.getElementById('expenseCategoryCards');
+            cardsContainer.innerHTML = CATEGORIES.map(cat => {
+                const spent = monthExpenses
+                    .filter(e => e.category === cat.id)
+                    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+                const rem = cat.monthly - spent;
+                const pct = cat.monthly > 0 ? (spent / cat.monthly) * 100 : 0;
+                const colors = getBarColorClass(pct);
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-sm">
+                                        <i class="fa-solid ${cat.icon}"></i>
+                                    </span>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900 leading-tight">${cat.name}</h4>
+                                        <p class="text-[11px] text-slate-400 font-medium">${formatPHP(cat.cutoff)} / cutoff</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${colors.badge}">${pct.toFixed(0)}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
+                                <div class="progress-bar-fill h-full ${colors.bar} rounded-full" style="width: ${Math.min(100, pct)}%"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-xs">
+                            <div>
+                                <p class="text-slate-400">Spent</p>
+                                <p class="font-bold text-slate-800">${formatPHP(spent)}</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400">Budget</p>
+                                <p class="font-bold text-slate-800">${formatPHP(cat.monthly)}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-slate-400">Left</p>
+                                <p class="font-bold ${rem < 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatPHP(rem)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Filtered Transactions Table
+            const filtered = filterCat === 'all'
+                ? monthExpenses
+                : monthExpenses.filter(e => e.category === filterCat);
+
+            const tbody = document.getElementById('expenseTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-receipt text-2xl mb-2 block text-slate-300"></i>
+                            No expenses logged for this selection.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(e => {
+                const cat = getCategoryMeta(e.category);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3 pr-4 font-medium text-slate-700 whitespace-nowrap">${e.date}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid ${cat.icon} text-slate-500"></i> ${cat.name}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 max-w-[200px] truncate">${e.desc}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-xs font-semibold text-slate-500">${e.cutoff}</td>
+                        <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatPHP(e.amount, 2)}</td>
+                        <td class="py-3 pl-3 text-right whitespace-nowrap">
+                            <button onclick="deleteExpense('${e.id}')" title="Delete expense" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderChecklist() {
+            const m = state.selectedMonth;
+            document.getElementById('checklistMonthLabel').textContent = MONTH_NAMES[m];
+            const monthChecks = state.checklists[m] || { '15th': {}, '30th': {} };
+
+            const container = document.getElementById('paydayChecklistsContainer');
+            container.innerHTML = ['15th', '30th'].map(cutoff => {
+                const checks = monthChecks[cutoff] || {};
+                const completedCount = PAYDAY_TEMPLATE.filter(item => checks[item.id]).length;
+                const progressPct = (completedCount / PAYDAY_TEMPLATE.length) * 100;
+
+                return `
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="text-base font-bold text-slate-900">${cutoff} Cutoff Checklist</h4>
+                                <p class="text-xs text-slate-500">Net Split: <strong>₱22,697</strong> &bull; Savings: <strong>₱4,167</strong> | Fixed: <strong>₱12,500</strong> | Guilt-Free: <strong>₱6,030</strong></p>
+                            </div>
+                            <span class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                ${completedCount} / ${PAYDAY_TEMPLATE.length}
+                            </span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                            <div class="progress-bar-fill h-full bg-emerald-500 rounded-full" style="width: ${progressPct}%"></div>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${PAYDAY_TEMPLATE.map(item => {
+                                const isChecked = !!checks[item.id];
+                                return `
+                                    <label class="flex items-start gap-3 p-3 rounded-xl border ${isChecked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-50'} cursor-pointer transition-colors">
+                                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${cutoff}', '${item.id}')"
+                                            class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 cursor-pointer accent-emerald-600">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-sm font-semibold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.label}</span>
+                                                <span class="text-sm font-bold ${isChecked ? 'text-slate-400' : 'text-slate-900'} shrink-0">${formatPHP(item.amount)}</span>
+                                            </div>
+                                            <div class="flex items-center justify-between gap-2 mt-1">
+                                                <span class="text-xs text-slate-500 truncate">${item.sub}</span>
+                                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${item.badgeColor} shrink-0">${item.badge}</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncSelectors() {
+            document.getElementById('globalMonthSelect').value = state.selectedMonth;
+            document.getElementById('savDate').value = `${state.selectedMonth}-15`;
+            document.getElementById('expDate').value = `${state.selectedMonth}-15`;
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderSavings();
+            renderExpenses();
+            renderChecklist();
+        }
+
+        // ============================================================
+        // INITIALIZATION & EVENT LISTENERS
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Populate category dropdowns
+            const expCatSelect = document.getElementById('expCategory');
+            const filterCatSelect = document.getElementById('expFilterCategory');
+            CATEGORIES.forEach(cat => {
+                expCatSelect.add(new Option(`${cat.name} (${formatPHP(cat.monthly)}/mo)`, cat.id));
+                filterCatSelect.add(new Option(cat.name, cat.id));
+            });
+
+            // Month selector sync
+            document.getElementById('globalMonthSelect').addEventListener('change', (e) => {
+                state.selectedMonth = e.target.value;
+                saveState();
+                syncSelectors();
+                renderAll();
+            });
+
+            // Expense filter
+            document.getElementById('expFilterCategory').addEventListener('change', renderExpenses);
+
+            // Savings Form Submit
+            document.getElementById('savingsForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amount = parseFloat(document.getElementById('savAmount').value);
+                if (!amount || amount <= 0) return;
+
+                state.savings.unshift({
+                    id: 'sav-' + Date.now(),
+                    date: document.getElementById('savDate').value,
+                    period: document.getElementById('savPeriod').value.trim(),
+                    bank: document.getElementById('savBank').value,
+                    amount: amount,
+                    notes: document.getElementById('savNotes').value.trim()
+                });
+                saveState();
+                e.target.reset();
+                syncSelectors();
+                renderAll();
+                showToast(`Logged ${formatPHP(amount, 2)} savings deposit!`);
+            });
+
+            // Expense Form Submit
+            document.getElementById('expenseForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amount = parseFloat(document.getElementById('expAmount').value);
+                if (!amount || amount <= 0) return;
+
+                state.expenses.unshift({
+                    id: 'exp-' + Date.now(),
+                    date: document.getElementById('expDate').value,
+                    cutoff: document.getElementById('expCutoff').value,
+                    category: document.getElementById('expCategory').value,
+                    desc: document.getElementById('expDesc').value.trim(),
+                    amount: amount
+                });
+                saveState();
+                e.target.reset();
+                syncSelectors();
+                renderAll();
+                showToast(`Logged ${formatPHP(amount, 2)} expense`);
+            });
+
+            setupTabs();
+            syncSelectors();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
